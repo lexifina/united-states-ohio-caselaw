@@ -2,7 +2,7 @@
 
 Part of [lexifina/global-law](https://github.com/lexifina/global-law), one git history for every country's law: this is the case law of the Supreme Court of Ohio, United States, which global-law reads at `united-states/ohio/caselaw/`.
 
-Every published opinion of the Supreme Court of Ohio in the Caselaw Access Project, as a git history: one file per decision, one commit
+Every published opinion of the Supreme Court of Ohio in the Caselaw Access Project, and other rulings of the state's highest courts from 2000 to 2026, as a git history: one file per decision, one commit
 per decision, dated the day it was decided. 79,001 decisions from 1820-01-01 to the end of the source (Ohio St. 3d, Ohio St., Ohio Law Abs., N.E.3d, Ohio St. 2d, Ohio, Ohio Ch., Wright, Ohio L.R., Ohio App. 2d, Ohio Misc. 2d, Colo. L. Rep. and 3 more).
 
 ## Questions as git commands
@@ -30,8 +30,8 @@ gives the reporter and `precedential_status: published` (every decision here was
 other status).
 
 ## What it does not show
-Decisions after the end of CAP's coverage (its last volumes are of 2018-2020): CAP is a closed archive, so no nightly
-build script appends here. Unpublished decisions not in the reporters, the head matter, and statute citations to US Code
+Every ruling since CAP's last volumes (2018 to 2020): the state's highest courts continue from other sources (see
+"Rulings added on 2 January 2027"), and lower courts end with CAP. Other unpublished decisions, the head matter, and statute citations to US Code
 titles the record does not hold.
 
 ## Corrections (2026-11-09)
@@ -48,3 +48,18 @@ Read the `In-force:` trailer for the day decided, not the commit date.
 
 ## Parallel-reporter copies (2026-11-09)
 120 files here are the same decision as another file here, and are now listed in `decision-relations.tsv` as `same-decision-as` the file kept: one decision printed in two reporters (an official and a regional reporter, such as 604 Pa. 242 and 985 A.2d 955), each a CAP case with its own CAP id (113), or two CAP records of one case under one citation (7). Both files are kept; the kept file is the one other rows already keep, else the official reporter's, else the earlier added; decision-index.tsv now gives the other file's citations, docket and CAP id to the kept file. A pair is matched by the same day decided, a citation, docket or name in common, and the same opinion text (head matter left out): similarity of at least 0.8 over the first 4,000 characters, or one text inside the other; orders shorter than 300 characters only with the same docket on both, and never where both give dockets with no number in common.
+
+## Rulings added on 2 January 2027
+17,694 rulings since 2000 that CAP does not hold, up to 2026-12-23: Supreme Court of Ohio. Each is one file and one commit, dated the day decided, after the
+earlier history. The repository now holds 97,192 decisions.
+
+- 17,691 from CourtListener bulk data of 31 December 2026 (Free Law Project), free of known copyright restrictions
+- 3 from world_caselaw dataset, marked public domain
+
+- `source` and `source_url` in the front matter say where each text comes from. The texts are unchanged, apart from line ends.
+- `precedential_status` is CourtListener's. Many of these are short orders or unpublished rulings, so look at it before you cite one.
+- A file name ends in `--cl-<number>` (CourtListener's number) or `--ls-<code>` where the citation is missing or shared.
+- Left out: a ruling whose text is already here, rulings that CourtListener keeps out of search engines, texts with a social security
+  number, and sources without clear permission.
+- Some rulings are still missing, mostly unpublished ones. `decision-index.tsv` lists the new files by citation, docket and number. Links to the US
+  Code (`judgments/`) have not been made for them yet.
